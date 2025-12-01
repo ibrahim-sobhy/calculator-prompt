@@ -2,13 +2,19 @@ package com.ibrahim.calculator;
 
 import java.util.Scanner;
 
+import com.ibrahim.calculator.parser.ExpressionParser;
+import com.ibrahim.calculator.tokenizer.ArithmeticIntegerTokenizer;
+
 public class Application {
     static void run() {
         System.out.println("Application is running.");
-        prompt();
+        var tokenizer = new ArithmeticIntegerTokenizer();
+        var parser = new ExpressionParser();
+        var calculator = new Calculator(tokenizer, parser);
+        prompt(calculator);
     }
 
-    private static void prompt() {
+    private static void prompt(Calculator calculator) {
         Scanner scanner = new Scanner(System.in);
         try {
             while (true) {
@@ -23,7 +29,14 @@ public class Application {
                     System.out.println("Exiting application. Goodbye!");
                     break;
                 } else if (choice.equals("1") || choice.equalsIgnoreCase("calculate")) {
-                   System.out.println("Performing calculation...");
+                    System.out.print("Enter expression: ");
+                    String expression = scanner.nextLine().trim();
+                    try {
+                        var result = calculator.calculate(expression);
+                        System.out.println("Result: " + result);
+                    } catch (Exception e) {
+                        System.out.println("Error calculating expression: " + e.getMessage());
+                    }
                 } else {
                     System.out.println("Invalid choice. Please try again.");
                 }
