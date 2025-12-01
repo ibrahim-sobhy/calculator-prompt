@@ -2,8 +2,13 @@ package com.ibrahim.calculator.parser;
 
 import java.util.Deque;
 
-// factor -> number | - number
+// factor -> number | ("-" factor) | "(" expression ")"
 public final class FactorParser implements Parser {
+
+    private final Parser expressionParser;
+    public FactorParser(Parser expressionParser) {
+        this.expressionParser = expressionParser;
+    }
 
     @Override
     public float parse(Deque<String> tokens) {
@@ -16,6 +21,12 @@ public final class FactorParser implements Parser {
         // Unary minus
         if (token.equals("-")) {
             return -parse(tokens);
+        }
+
+        if ( token.equals("(")) {
+            var result = expressionParser.parse(tokens);
+            tokens.poll(); // remove )
+            return result;
         }
 
         // Token is just a number

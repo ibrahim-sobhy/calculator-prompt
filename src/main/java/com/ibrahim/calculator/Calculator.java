@@ -1,12 +1,13 @@
 package com.ibrahim.calculator;
 
-import java.util.ArrayDeque;
-import java.util.Arrays;
-
 import com.ibrahim.calculator.parser.Parser;
 import com.ibrahim.calculator.tokenizer.Tokenizer;
 
-public class Calculator {
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Objects;
+
+public final class Calculator {
 
     private final Tokenizer tokenizer;
     private final Parser parser;
@@ -19,6 +20,10 @@ public class Calculator {
 
     public float calculate(String expression) {
         var tokens = tokenizer.tokenize(expression);
+
+         if (!parser.areParenthesesBalanced(tokens)) {
+             throw new IllegalArgumentException("Parentheses are not balanced");
+         }
         return parser.parse(new ArrayDeque<>(Arrays.asList(tokens)));
     }
 }

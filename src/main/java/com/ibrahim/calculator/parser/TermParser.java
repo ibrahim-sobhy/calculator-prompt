@@ -7,8 +7,8 @@ final class TermParser implements Parser {
 
     private final Parser factorParser;
 
-    public TermParser() {
-        this.factorParser = new FactorParser();
+    public TermParser(Parser factorParser) {
+        this.factorParser = factorParser;
     }
 
    @Override

@@ -3,12 +3,14 @@ package com.ibrahim.calculator.parser;
 import java.util.Deque;
 
 // expression -> term ((+ | -) term)*
-public final class ExpressionParser implements Parser {
+ final class ExpressionParser implements Parser {
 
-    private final Parser termParser;
+    private  Parser termParser;
 
-    public ExpressionParser() {
-        this.termParser = new TermParser();
+
+
+    public void setTermParser(Parser termParser) {
+        this.termParser = termParser;
     }
 
     @Override
@@ -24,5 +26,5 @@ public final class ExpressionParser implements Parser {
                     : value - nextTerm;
         }
         return value;
-    }           
+    }
 }

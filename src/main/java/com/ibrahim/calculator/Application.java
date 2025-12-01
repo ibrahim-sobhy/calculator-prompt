@@ -1,15 +1,15 @@
 package com.ibrahim.calculator;
 
-import java.util.Scanner;
-
-import com.ibrahim.calculator.parser.ExpressionParser;
+import com.ibrahim.calculator.parser.ParserFactory;
 import com.ibrahim.calculator.tokenizer.ArithmeticIntegerTokenizer;
+
+import java.util.Scanner;
 
 public class Application {
     static void run() {
         System.out.println("Application is running.");
         var tokenizer = new ArithmeticIntegerTokenizer();
-        var parser = new ExpressionParser();
+        var parser = ParserFactory.createExpressionParser();
         var calculator = new Calculator(tokenizer, parser);
         prompt(calculator);
     }
